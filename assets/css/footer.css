@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Footer from flexml-v2 (assets/css/style.css 968–1024). Loaded after
+   main.css and hero.css (which defines the :root tokens used here).
+   ========================================================================== */
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibmplexmono-400.woff2") format("woff2");
+}
+
+/* main.css gives every <p> a bottom margin and grey colour; reset inside the footer. */
+.site-footer p { margin: 0; }
+
+.site-footer .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  padding-top: 30px;
+  padding-bottom: 34px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.footer-brand:hover {
+  color: var(--accent);
+}
+
+.footer-brand img {
+  width: 24px;
+  height: auto;
+  flex: none;
+}
+
+.footer-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.footer-lines {
+  /* margin-left: auto; */
+  /* text-align: right; */
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-line {
+  font-size: 16px;
+  line-height: 2;
+  color: var(--ink-2);
+}
+
+.footer-copy {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-3);
+}

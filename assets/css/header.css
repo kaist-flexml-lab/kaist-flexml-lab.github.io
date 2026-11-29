@@ -1,0 +1,334 @@
+/* ==========================================================================
+   Header from flexml-v2 (assets/css/style.css). Loaded after main.css and
+   hero.css (which defines the :root tokens used here).
+   ========================================================================== */
+
+/* Resets the new header relies on (scoped so the old pages are untouched). */
+.site-header a { color: inherit; text-decoration: none; }
+.site-header button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.site-header img { display: block; max-width: 100%; }
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: top var(--t-fast) var(--ease);
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line-soft);
+  transition: border-color var(--t-med) var(--ease);
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .site-header {
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+}
+
+.site-header.scrolled {
+  border-bottom-color: var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 72px;   /* 원래 nav 높이 (로고 50px 기준) */
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand img {
+  width: 24px;
+  height: auto;
+  flex: none;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.brand-at {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.brand-affiliation {
+  --affiliation-width: 80px;
+  display: block;
+  flex: none;
+  width: var(--affiliation-width);
+  /* Center the blue wordmark (the top 180px of the 1200px-wide asset).
+     The grey caption overflows below without affecting alignment. */
+  height: calc(var(--affiliation-width) * 0.15);
+}
+
+.brand-affiliation img {
+  width: 100%;
+  height: auto;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.nav {
+  font-family: var(--font-hero);
+  font-optical-sizing: none;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+
+.nav-items {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav a {
+  position: relative;
+  padding: 4px 0;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--grad-from), var(--grad-to));
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-optical-sizing: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding: 8px 0;
+}
+
+.nav-toggle:hover {
+  color: var(--ink);
+}
+
+.nav-toggle path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--t-med) var(--ease), opacity var(--t-fast) var(--ease);
+}
+
+.nav-toggle[aria-expanded="true"] path:first-child {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] path:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.5);
+}
+
+.nav-toggle[aria-expanded="true"] path:last-child {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+@media (max-width: 720px) {
+  .header-inner {
+    height: 64px;
+    gap: 12px;
+  }
+
+  .brand-lockup {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand img {
+    width: 20px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand-at {
+    font-size: 12px;
+  }
+
+  .brand-affiliation {
+    --affiliation-width: 68px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 64px;   /* = 모바일 .header-inner 높이 */
+    left: 0;
+    right: 0;
+    z-index: 49;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition:
+      grid-template-rows 360ms var(--ease),
+      opacity 220ms var(--ease),
+      transform 360ms var(--ease),
+      border-color 220ms var(--ease),
+      visibility 0s 360ms;
+  }
+
+  .nav-items {
+    min-height: 0;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 0 var(--gutter);
+    transition: padding 360ms var(--ease);
+  }
+
+  .nav.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    border-bottom-color: var(--line);
+    transition-delay: 0s;
+  }
+
+  .nav.open .nav-items {
+    padding-block: 12px 20px;
+  }
+
+  .nav a {
+    --nav-order: 0;
+    padding: 12px 0;
+    font-size: 15.5px;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 180ms var(--ease),
+      transform 240ms var(--ease),
+      color var(--t-fast) var(--ease);
+  }
+
+  .nav a:nth-child(2) { --nav-order: 1; }
+  .nav a:nth-child(3) { --nav-order: 2; }
+  .nav a:nth-child(4) { --nav-order: 3; }
+  .nav a:nth-child(5) { --nav-order: 4; }
+
+  .nav.open a {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(50ms + var(--nav-order) * 28ms);
+  }
+
+  .nav a[aria-current="page"]::after {
+    display: none;
+  }
+}
+
+/* 원래 사이트의 왼쪽 로고 (main.css에서 복원) */
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.nav__logo-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+
+/* .nav__logo-name span {
+  color: var(--accent-light-kaist);
+} */
+
+.nav__logo-name span {
+  background: linear-gradient(90deg, #35a7f2, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav__logo-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .nav__logo { gap: 8px; }
+  .nav__logo-img { width: 40px; height: 40px; }
+  .nav__logo-name { font-size: 1.25rem; }
+  .nav__logo-sub { font-size: 0.62rem; white-space: nowrap; }
+}
