@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>EE.59900A 발표 평가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --ink:#16213A; --muted:#5D6679; --line:#DDE2EA;
+  --accent:#1B4797; --accent-ink:#FFFFFF; --accent-soft:#E7EDF7; --ok:#1E7349; --err:#B3261E;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10151E; --surface:#171E2A; --ink:#E6EAF1; --muted:#9AA3B5; --line:#2A3446;
+    --accent:#86A8EA; --accent-ink:#0E1626; --accent-soft:#1D2A42; --ok:#6FCB9B; --err:#F2948C;
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased}
+.wrap{max-width:640px; margin:0 auto; padding:40px 20px 72px}
+header{margin-bottom:32px}
+.topline{display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 0 6px}
+.course{font-size:.8125rem; color:var(--muted); margin:0}
+.lang{display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:2px; background:var(--surface); flex-shrink:0}
+.lang button{appearance:none; border:0; background:none; font:inherit; font-size:.8125rem; color:var(--muted); padding:3px 10px; border-radius:999px; cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); font-weight:500}
+h1{font-size:1.75rem; line-height:1.3; font-weight:600; margin:0 0 4px; letter-spacing:-.01em}
+.day{margin:0; color:var(--muted)}
+[hidden]{display:none!important}
+.notice{border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:14px 16px; margin-bottom:24px; font-size:.9375rem}
+.notice.warn{border-color:color-mix(in srgb,var(--err) 40%,var(--line))}
+.notice.info{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.notice button{margin-left:8px}
+section.block{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:24px 22px; margin-bottom:16px}
+.block h2{font-size:1rem; font-weight:600; margin:0 0 4px; display:flex; gap:10px; align-items:baseline}
+.block h2 .step{color:var(--accent); font-variant-numeric:tabular-nums; font-weight:600}
+.block .hint{margin:0 0 18px; color:var(--muted); font-size:.875rem}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+label.lab{display:block; font-size:.875rem; font-weight:500; margin-bottom:6px}
+input[type=text],input[type=number],textarea{width:100%; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px 12px}
+textarea{min-height:120px; resize:vertical; line-height:1.65}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.team input:focus-visible+span{outline:2px solid var(--accent); outline-offset:2px}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.teams{display:grid; gap:8px}
+.team{position:relative; display:block; cursor:pointer}
+.team input{position:absolute; opacity:0; inset:0; margin:0}
+.team > span{display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--bg)}
+.team .no{font-variant-numeric:tabular-nums; font-weight:600; min-width:4.5em}
+.team .ord{color:var(--muted); font-size:.75rem; font-weight:400; display:block}
+.team .ttl{color:var(--muted); font-size:.9rem; overflow:hidden; text-overflow:ellipsis}
+.team .done{font-size:.8rem; color:var(--ok)}
+.team .done.mute{color:var(--muted)}
+.team input:checked + span{border-color:var(--accent); background:var(--accent-soft)}
+.team input:checked + span .ttl{color:var(--ink)}
+.team.self > span{opacity:.5; cursor:not-allowed}
+.empty{color:var(--muted); font-size:.9rem}
+.q{padding:18px 0; border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0; padding-top:4px}
+.q h3{font-size:.9375rem; font-weight:600; margin:0}
+.q p{margin:2px 0 12px; color:var(--muted); font-size:.875rem}
+.meter{display:grid; grid-template-columns:repeat(5,1fr); gap:4px}
+.meter label{position:relative; cursor:pointer}
+.meter input{position:absolute; opacity:0; inset:0; margin:0}
+.meter span{display:flex; align-items:flex-end; justify-content:center; height:44px; padding-bottom:6px; border-radius:6px; background:var(--bg); border:1px solid var(--line); font-variant-numeric:tabular-nums; font-weight:500; color:var(--muted); transition:background-color .12s,color .12s,border-color .12s}
+.meter label.on span{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.meter input:focus-visible + span{outline:2px solid var(--accent); outline-offset:2px}
+.scale-ends{display:flex; justify-content:space-between; font-size:.75rem; color:var(--muted); margin-top:6px}
+.counter{text-align:right; font-size:.8125rem; color:var(--muted); margin-top:6px; font-variant-numeric:tabular-nums}
+.counter.short{color:var(--err)}
+.submitbar{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:24px}
+.clock{font-size:.875rem; color:var(--muted)}
+.clock strong{display:block; color:var(--ink); font-weight:500; font-variant-numeric:tabular-nums}
+button.primary{font:inherit; font-weight:500; border-radius:8px; padding:11px 22px; cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink)}
+button.primary:disabled{opacity:.45; cursor:not-allowed}
+button.ghost{font:inherit; font-size:.875rem; background:none; border:0; color:var(--accent); cursor:pointer; padding:0; text-decoration:underline}
+.err{color:var(--err); font-size:.875rem; margin:10px 0 0}
+.overwrite{font-size:.875rem; color:var(--muted); margin:12px 0 0}
+.done-panel{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:28px 22px}
+.done-panel h2{margin:0 0 6px; font-size:1.25rem; font-weight:600}
+.done-panel p{margin:0 0 18px; color:var(--muted)}
+.check{width:36px; height:36px; border-radius:50%; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; margin-bottom:16px}
+@media (prefers-reduced-motion:no-preference){ .done-panel .check svg path{stroke-dasharray:24; stroke-dashoffset:24; animation:draw .45s .05s ease-out forwards} }
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="topline">
+      <p class="course">EE.59900A Large-scale Foundation Models, Fall 2026</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <h1 data-i18n="title"></h1>
+    <p class="day" id="dayLabel">&nbsp;</p>
+  </header>
+
+  <div id="status" class="notice info"><span id="statusText"></span><button type="button" class="ghost" id="retryBtn" hidden data-i18n="retry"></button></div>
+
+  <main>
+    <form id="form" novalidate>
+      <section class="block">
+        <h2><span class="step">1</span><span data-i18n="s1"></span></h2>
+        <p class="hint" data-i18n="s1hint"></p>
+        <div class="row2">
+          <div class="field"><label class="lab" for="name" data-i18n="name"></label><input type="text" id="name" autocomplete="name" maxlength="100" required></div>
+          <div class="field"><label class="lab" for="sid" data-i18n="sid"></label><input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="40" required></div>
+        </div>
+        <div class="field"><label class="lab" for="myTeam" data-i18n="myTeam"></label><input type="number" id="myTeam" min="1" max="99" inputmode="numeric" required></div>
+        <div class="field" id="codeField" hidden><label class="lab" for="code" data-i18n="codeLab"></label><input type="text" id="code" autocomplete="off" maxlength="100"></div>
+      </section>
+
+      <section class="block">
+        <h2><span class="step">2</span><span data-i18n="s2"></span></h2>
+        <p class="hint" data-i18n="s2hint"></p>
+        <div class="teams" id="teams" role="radiogroup"></div>
+      </section>
+
+      <section class="block">
+        <h2><span class="step">3</span><span data-i18n="s3"></span></h2>
+        <p class="hint" data-i18n="s3hint"></p>
+        <div id="questions"></div>
+      </section>
+
+      <section class="block">
+        <h2><span class="step">4</span><span data-i18n="s4"></span></h2>
+        <p class="hint" data-i18n="s4hint"></p>
+        <div class="field">
+          <label class="lab" for="good" data-i18n="goodLab"></label>
+          <textarea id="good" maxlength="4000" required></textarea>
+          <div class="counter" id="counterGood"></div>
+        </div>
+        <div class="field">
+          <label class="lab" for="improve" data-i18n="improveLab"></label>
+          <textarea id="improve" maxlength="4000" required></textarea>
+          <div class="counter" id="counterImprove"></div>
+        </div>
+      </section>
+
+      <div class="submitbar">
+        <div class="clock"><span data-i18n="clock"></span><strong id="clock">-</strong></div>
+        <button type="submit" class="primary" id="submitBtn"></button>
+      </div>
+      <p class="overwrite" id="overwrite" hidden></p>
+      <p class="err" id="formErr" role="alert" hidden></p>
+    </form>
+
+    <div class="done-panel" id="donePanel" hidden>
+      <div class="check" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.5 9.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 id="doneTitle"></h2>
+      <p id="doneText"></p>
+      <button type="button" class="primary" id="nextBtn" data-i18n="next"></button>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-dimvLSHRP5VaRkG9JdVXuI3M-xbsCBOUBN7jjAQDwxoCDLpXwxNAT1rZWfvvGfCI/exec";
+
+  var I18N = {
+    ko:{
+      docTitle:"EE.59900A 발표 평가", title:"Cross-team 발표 평가",
+      s1:"평가자 정보",
+      s1hint:"이름과 학번은 제출 확인용으로만 쓰이며, 발표팀에는 점수와 총평만 익명으로 전달됩니다.",
+      name:"이름", sid:"학번", myTeam:"본인 소속 팀 번호", codeLab:"평가 코드 (강의실 화면에 표시된 코드)",
+      s2:"평가할 발표",
+      s2hint:"발표 순서대로 정렬되어 있습니다. 본인 팀은 평가할 수 없으며, 발표마다 한 번씩 제출해 주세요. 같은 학번으로 같은 팀을 다시 제출하면 마지막 제출이 반영됩니다.",
+      teamsAria:"평가할 발표 팀", order:"{n}번째 발표", selfTeam:"본인 팀", submitted:"제출함", noTeams:"등록된 발표 팀이 없습니다.",
+      s3:"평가 문항",
+      s3hint:"발표에서 보여 준 내용만을 근거로 1점(매우 미흡)부터 5점(매우 우수)까지 골라 주세요.",
+      low:"매우 미흡", high:"매우 우수", pts:"{q} {n}점",
+      s4:"총평",
+      s4hint:"잘된 점과 개선할 점을 아래 두 칸에 나누어 구체적으로 적어 주세요. 이 글은 발표팀에 익명으로 전달됩니다.",
+      goodLab:"잘된 점", improveLab:"개선할 점",
+      phGood:"예: 문제 설정과 동기가 분명했고, ablation으로 각 구성 요소의 기여를 잘 보여 주었습니다.",
+      phImprove:"예: 베이스라인 비교가 한 가지 설정에서만 이뤄져, 결과가 일반화되는지 판단하기 어려웠습니다.",
+      counter:"{n} / 최소 {min}자", clock:"제출 시각 (자동 기록)",
+      submit:"평가 제출", update:"평가 수정", submitting:"제출하는 중",
+      overwrite:"이 기기에서 {time}에 제출한 평가입니다. 다시 제출하면 이 내용으로 바뀝니다.",
+      missing:"아직 채우지 않은 항목이 있습니다: ",
+      mName:"이름", mSid:"학번", mTeam:"소속 팀 번호", mCode:"평가 코드", mPres:"평가할 발표", mQ:"평가 문항 {n}개",
+      mC:"잘된 점 {min}자 이상", mI:"개선할 점 {min}자 이상", sep:", ",
+      eNet:"제출하지 못했습니다. 연결을 확인하고 다시 눌러 주세요.",
+      eCode:"평가 코드가 맞지 않습니다. 강의실 화면의 코드를 다시 확인해 주세요.",
+      eOwn:"본인 팀은 평가할 수 없습니다.",
+      eStale:"발표 정보가 바뀌어 새로 불러왔습니다. 평가할 발표를 다시 확인하고 제출해 주세요.",
+      eShort:"총평이 너무 짧습니다. 칸별로 {min}자 이상 써 주세요.",
+      eBusy:"제출이 몰려 처리하지 못했습니다. 잠시 후 다시 눌러 주세요.",
+      doneTitle:"Team {no} 평가를 제출했습니다",
+      doneLeft:"제출 시각 {time}. 남은 발표 {n}개도 평가해 주세요.",
+      doneAll:"제출 시각 {time}. 오늘 발표를 모두 평가했습니다.",
+      doneUpd:" 이전에 제출한 평가를 이 내용으로 바꿨습니다.",
+      next:"다음 발표 평가하기",
+      stLoading:"발표 정보를 불러오는 중입니다.",
+      stOffline:"발표 정보를 불러오지 못했습니다. 네트워크를 확인해 주세요.",
+      stClosed:"지금은 평가를 받고 있지 않습니다.",
+      stSetup:"아직 설정이 끝나지 않은 페이지입니다. 담당 조교에게 알려 주세요.",
+      retry:"다시 시도", locale:"ko-KR"
+    },
+    en:{
+      docTitle:"EE.59900A Presentation Evaluation", title:"Cross-team Presentation Evaluation",
+      s1:"About you",
+      s1hint:"Your name and student ID are used only to confirm your submission. Presenting teams receive scores and comments anonymously.",
+      name:"Name", sid:"Student ID", myTeam:"Your team number", codeLab:"Evaluation code (shown on the classroom screen)",
+      s2:"Presentation to evaluate",
+      s2hint:"Listed in presentation order. You can't evaluate your own team. Submit one evaluation per presentation. If you submit again for the same team with the same student ID, your latest submission counts.",
+      teamsAria:"Presenting team", order:"Presentation {n}", selfTeam:"Your team", submitted:"Submitted", noTeams:"No presenting teams yet.",
+      s3:"Ratings",
+      s3hint:"Based only on what the presentation showed, choose from 1 (very poor) to 5 (excellent).",
+      low:"Very poor", high:"Excellent", pts:"{q}, {n} points",
+      s4:"Overall comments",
+      s4hint:"Write what worked and what could be improved in the two boxes below, as specifically as you can. This text goes to the presenting team anonymously.",
+      goodLab:"What worked", improveLab:"What could be improved",
+      phGood:"e.g. The problem and motivation were clear, and the ablation showed what each component contributes.",
+      phImprove:"e.g. The baseline comparison covered only one setting, so it was hard to tell whether the results generalize.",
+      counter:"{n} / at least {min} characters", clock:"Submission time (recorded automatically)",
+      submit:"Submit evaluation", update:"Update evaluation", submitting:"Submitting",
+      overwrite:"You submitted this from this device on {time}. Submitting again replaces it.",
+      missing:"Still missing: ",
+      mName:"name", mSid:"student ID", mTeam:"team number", mCode:"evaluation code", mPres:"presentation", mQ:"{n} rating(s)",
+      mC:"what worked (at least {min} characters)", mI:"what could be improved (at least {min} characters)", sep:", ",
+      eNet:"Couldn't submit. Check your connection and try again.",
+      eCode:"The evaluation code is incorrect. Check the code on the classroom screen.",
+      eOwn:"You can't evaluate your own team.",
+      eStale:"The presentation list changed and has been reloaded. Check the presentation and submit again.",
+      eShort:"Your comments are too short. Write at least {min} characters in each box.",
+      eBusy:"Too many submissions at once. Try again in a moment.",
+      doneTitle:"Evaluation for Team {no} submitted",
+      doneLeft:"Submitted at {time}. {n} presentation(s) left to evaluate.",
+      doneAll:"Submitted at {time}. You've evaluated every presentation today.",
+      doneUpd:" Your earlier evaluation was replaced with this one.",
+      next:"Evaluate the next presentation",
+      stLoading:"Loading presentation info.",
+      stOffline:"Couldn't load presentation info. Check your network.",
+      stClosed:"Evaluations are closed right now.",
+      stSetup:"This page isn't set up yet. Please let a TA know.",
+      retry:"Try again", locale:"en-US"
+    }
+  };
+  var QUESTIONS = [
+    {key:"problem", ko:{title:"문제 정의", desc:"다루는 문제와 그 중요성, 기존 연구와의 차이가 분명하게 제시되었나요?"},
+                   en:{title:"Problem framing", desc:"Were the problem, why it matters, and how it differs from prior work clearly presented?"}},
+    {key:"method",  ko:{title:"방법의 타당성", desc:"접근 방법이 문제에 맞고, 설계 선택에 대한 근거와 실험 설정이 적절한가요?"},
+                   en:{title:"Soundness of method", desc:"Does the approach fit the problem, with justified design choices and an appropriate experimental setup?"}},
+    {key:"honesty", ko:{title:"결과 보고의 정직성", desc:"베이스라인 비교, 한계, 실패한 시도를 숨기지 않고 결과가 주장을 실제로 뒷받침하나요?"},
+                   en:{title:"Honest reporting of results", desc:"Were baselines, limitations, and failed attempts reported openly, and do the results actually support the claims?"}},
+    {key:"delivery",ko:{title:"발표 전달력", desc:"정해진 시간 안에 핵심을 이해하기 쉽게 전달하고 질문에 성실히 답했나요?"},
+                   en:{title:"Delivery", desc:"Was the core message conveyed clearly within the time limit, and were questions answered thoughtfully?"}}
+  ];
+
+  /* ---------- helpers ---------- */
+  var lang = load("eval:lang") === "en" ? "en" : "ko";
+  function t(key, vars){
+    var s = I18N[lang][key] != null ? I18N[lang][key] : I18N.ko[key];
+    if (vars) s = s.replace(/\{(\w+)\}/g, function(m,k){ return vars[k] != null ? vars[k] : m; });
+    return s;
+  }
+  function qt(q){ return q[lang]; }
+  function $(id){ return document.getElementById(id); }
+  function el(tag, attrs, kids){
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs){
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "class") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids||[]).forEach(function(c){ if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function load(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+  function fmtNow(){
+    try { return new Date().toLocaleString(t("locale"),{timeZone:"Asia/Seoul",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}); }
+    catch(e){ return new Date().toISOString(); }
+  }
+  function withTimeout(promise, ms){
+    return Promise.race([promise, new Promise(function(_,rej){ setTimeout(function(){ rej(new Error("timeout")); }, ms); })]);
+  }
+
+  /* ---------- state ---------- */
+  var cfg = null;            // {dayLabel, accepting, minChars, requireCode, teams}
+  var scores = {};
+  var selectedTeam = null;
+  var lastDone = null;
+  var statusKey = "stLoading", statusKind = "info", statusRetry = false;
+  var busy = false;
+
+  function minChars(){ return cfg ? cfg.minChars : 30; }
+  function localKey(no){ return "eval:done:" + (cfg ? cfg.dayLabel : "") + ":" + no; }
+  function localEntry(no){ try { return JSON.parse(load(localKey(no)) || "null"); } catch(e){ return null; } }
+
+  /* ---------- identity ---------- */
+  ["name","sid","myTeam","code"].forEach(function(id){
+    $(id).value = load("eval:" + id);
+    $(id).addEventListener("input", function(){ store("eval:" + id, this.value.trim()); renderTeams(); validate(); });
+  });
+
+  /* ---------- questions ---------- */
+  function renderQuestions(){
+    var box = $("questions"); box.textContent = "";
+    QUESTIONS.forEach(function(q){
+      var meter = el("div",{class:"meter", role:"radiogroup", "aria-label":qt(q).title});
+      for (var i=1;i<=5;i++){
+        var inp = el("input",{type:"radio", name:"q-"+q.key, value:String(i), "aria-label":t("pts",{q:qt(q).title, n:i})});
+        inp.addEventListener("change", (function(key,val){ return function(){ scores[key]=val; paintMeter(key); validate(); }; })(q.key,i));
+        meter.appendChild(el("label",null,[inp, el("span",{text:String(i)})]));
+      }
+      box.appendChild(el("div",{class:"q"},[
+        el("h3",{text:qt(q).title}), el("p",{text:qt(q).desc}), meter,
+        el("div",{class:"scale-ends"},[el("span",{text:t("low")}), el("span",{text:t("high")})])
+      ]));
+      paintMeter(q.key);
+    });
+  }
+  function paintMeter(key){
+    var v = scores[key] || 0;
+    document.querySelectorAll('input[name="q-'+key+'"]').forEach(function(inp){
+      var n = Number(inp.value);
+      inp.checked = (n === v);
+      inp.parentNode.classList.toggle("on", n <= v);
+    });
+  }
+
+  ["good","improve"].forEach(function(id){ $(id).addEventListener("input", function(){ updateCounter(); validate(); }); });
+  function updateCounter(){
+    var m = minChars();
+    [["good","counterGood"],["improve","counterImprove"]].forEach(function(p){
+      var n = $(p[0]).value.trim().length;
+      $(p[1]).textContent = t("counter",{n:n, min:m});
+      $(p[1]).classList.toggle("short", n > 0 && n < m);
+    });
+  }
+
+  /* ---------- teams ---------- */
+  function myTeamNo(){ var v = parseInt($("myTeam").value,10); return isNaN(v) ? null : v; }
+  function renderTeams(){
+    var box = $("teams"); box.textContent = "";
+    box.setAttribute("aria-label", t("teamsAria"));
+    if (!cfg) return;
+    if (!cfg.teams.length){ box.appendChild(el("p",{class:"empty", text:t("noTeams")})); return; }
+    var mine = myTeamNo();
+    if (selectedTeam && mine !== null && selectedTeam.no === mine) selectedTeam = null;
+    cfg.teams.forEach(function(tm, idx){
+      var isSelf = (mine !== null && tm.no === mine);
+      var prev = localEntry(tm.no);
+      var inp = el("input",{type:"radio", name:"team", value:String(tm.no), "aria-label":"Team "+tm.no});
+      if (isSelf) inp.disabled = true;
+      if (selectedTeam && selectedTeam.no === tm.no) inp.checked = true;
+      inp.addEventListener("change", function(){ selectTeam(tm); });
+      var right = isSelf ? el("span",{class:"done mute", text:t("selfTeam")})
+                : prev ? el("span",{class:"done", text:t("submitted")}) : el("span");
+      box.appendChild(el("label",{class:"team"+(isSelf?" self":"")},[
+        inp, el("span",null,[
+          el("span",{class:"no"},["Team "+tm.no, el("span",{class:"ord", text:t("order",{n:idx+1})})]),
+          el("span",{class:"ttl", text:tm.title||""}), right ])
+      ]));
+    });
+  }
+  function setSubmitLabel(){
+    var prev = selectedTeam && localEntry(selectedTeam.no);
+    $("submitBtn").textContent = t(prev ? "update" : "submit");
+    if (prev){ $("overwrite").textContent = t("overwrite",{time:prev.at}); $("overwrite").hidden = false; }
+    else $("overwrite").hidden = true;
+  }
+  function selectTeam(tm){
+    selectedTeam = tm;
+    var prev = localEntry(tm.no);
+    scores = prev ? Object.assign({}, prev.scores||{}) : {};
+    $("good").value = prev ? (prev.good||"") : "";
+    $("improve").value = prev ? (prev.improve||"") : "";
+    QUESTIONS.forEach(function(q){ paintMeter(q.key); });
+    setSubmitLabel(); updateCounter(); validate();
+  }
+
+  /* ---------- validation ---------- */
+  function problems(){
+    var p = [], need = Math.max(minChars(), 1);
+    if (!$("name").value.trim()) p.push(t("mName"));
+    if (!$("sid").value.trim()) p.push(t("mSid"));
+    if (myTeamNo() === null) p.push(t("mTeam"));
+    if (cfg && cfg.requireCode && !$("code").value.trim()) p.push(t("mCode"));
+    if (!selectedTeam) p.push(t("mPres"));
+    var miss = QUESTIONS.filter(function(q){ return !scores[q.key]; }).length;
+    if (miss) p.push(t("mQ",{n:miss}));
+    if ($("good").value.trim().length < need) p.push(t("mC",{min:need}));
+    if ($("improve").value.trim().length < need) p.push(t("mI",{min:need}));
+    return p;
+  }
+  function validate(){
+    $("submitBtn").disabled = busy || !cfg || !cfg.accepting || problems().length > 0;
+    $("formErr").hidden = true;
+  }
+  function showErr(msg){ $("formErr").textContent = msg; $("formErr").hidden = false; }
+
+  /* ---------- status ---------- */
+  function setStatus(key, kind, retry){
+    statusKey = key; statusKind = kind; statusRetry = !!retry;
+    if (!key){ $("status").hidden = true; return; }
+    $("status").hidden = false;
+    $("status").className = "notice " + (kind||"info");
+    $("statusText").textContent = t(key);
+    $("retryBtn").hidden = !retry;
+  }
+  $("retryBtn").addEventListener("click", function(){ loadConfig(); });
+
+  /* ---------- config ---------- */
+  function configured(){ return /^https:\/\/script\.google\.com\//.test(SCRIPT_URL); }
+  function loadConfig(){
+    if (!configured()){ setStatus("stSetup","warn"); return Promise.resolve(); }
+    setStatus("stLoading","info");
+    return withTimeout(fetch(SCRIPT_URL, {method:"GET", cache:"no-store"}), 15000)
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d || !d.ok) throw new Error("bad");
+        cfg = {
+          dayLabel:String(d.dayLabel||""), accepting:!!d.accepting,
+          minChars:(Number.isInteger(d.minChars) && d.minChars >= 0) ? d.minChars : 30,
+          requireCode:!!d.requireCode,
+          teams:(Array.isArray(d.teams) ? d.teams : []).map(function(x){ return {no:Number(x.no), title:String(x.title||"")}; })
+        };
+        if (selectedTeam) selectedTeam = cfg.teams.filter(function(x){ return x.no === selectedTeam.no; })[0] || null;
+        $("dayLabel").textContent = cfg.dayLabel || "\u00a0";
+        $("codeField").hidden = !cfg.requireCode;
+        setStatus(cfg.accepting ? null : "stClosed", "warn");
+        renderTeams(); setSubmitLabel(); updateCounter(); validate();
+      })
+      .catch(function(){ setStatus("stOffline","warn",true); validate(); });
+  }
+
+  /* ---------- submit ---------- */
+  $("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var p = problems();
+    if (p.length){ showErr(t("missing") + p.join(t("sep"))); return; }
+    submit();
+  });
+
+  function submit(){
+    if (busy || !cfg) return;
+    busy = true; validate(); $("submitBtn").textContent = t("submitting");
+    var tm = selectedTeam;
+    var payload = {
+      dayLabel:cfg.dayLabel, name:$("name").value.trim(), studentId:$("sid").value.trim(),
+      myTeam:myTeamNo(), code:$("code").value.trim(), teamNo:tm.no,
+      scores:Object.assign({}, scores), good:$("good").value.trim(), improve:$("improve").value.trim(), lang:lang
+    };
+    // text/plain body keeps this a simple CORS request (no preflight) for Apps Script.
+    withTimeout(fetch(SCRIPT_URL, {method:"POST", body:JSON.stringify(payload)}), 20000)
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        busy = false;
+        if (d && d.ok){
+          store(localKey(tm.no), JSON.stringify({scores:payload.scores, good:payload.good, improve:payload.improve, at:d.submittedAt}));
+          var mine = payload.myTeam;
+          var left = cfg.teams.filter(function(x){ return x.no !== mine && !localEntry(x.no); }).length;
+          lastDone = {no:tm.no, time:d.submittedAt, left:left, updated:!!d.updated};
+          renderDone();
+          $("form").hidden = true; $("donePanel").hidden = false;
+          window.scrollTo({top:0});
+          return;
+        }
+        var code = d && d.error;
+        setSubmitLabel(); validate();
+        if (code === "closed"){ cfg.accepting = false; setStatus("stClosed","warn"); validate(); }
+        else if (code === "bad_code") showErr(t("eCode"));
+        else if (code === "own_team") showErr(t("eOwn"));
+        else if (code === "stale"){ loadConfig().then(function(){ showErr(t("eStale")); }); }
+        else if (code === "too_short"){ if (Number.isInteger(d.minChars)) cfg.minChars = d.minChars; updateCounter(); showErr(t("eShort",{min:Math.max(minChars(),1)})); }
+        else if (code === "busy") showErr(t("eBusy"));
+        else showErr(t("eNet"));
+      })
+      .catch(function(){ busy = false; setSubmitLabel(); validate(); showErr(t("eNet")); });
+  }
+
+  function renderDone(){
+    if (!lastDone) return;
+    $("doneTitle").textContent = t("doneTitle",{no:lastDone.no});
+    $("doneText").textContent = (lastDone.left ? t("doneLeft",{time:lastDone.time, n:lastDone.left}) : t("doneAll",{time:lastDone.time}))
+                                + (lastDone.updated ? t("doneUpd") : "");
+    $("nextBtn").hidden = !lastDone.left;
+  }
+  $("nextBtn").addEventListener("click", function(){
+    selectedTeam = null; scores = {}; $("good").value = ""; $("improve").value = ""; lastDone = null;
+    QUESTIONS.forEach(function(q){ paintMeter(q.key); });
+    updateCounter(); setSubmitLabel();
+    $("donePanel").hidden = true; $("form").hidden = false;
+    renderTeams(); validate(); window.scrollTo({top:0});
+  });
+
+  /* ---------- language ---------- */
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.title = t("docTitle");
+    document.querySelectorAll("[data-i18n]").forEach(function(n){ n.textContent = t(n.getAttribute("data-i18n")); });
+    document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    $("good").placeholder = t("phGood");
+    $("improve").placeholder = t("phImprove");
+    setStatus(statusKey, statusKind, statusRetry);
+    renderQuestions(); renderTeams(); setSubmitLabel(); updateCounter(); renderDone(); tick();
+    if (!$("formErr").hidden) $("formErr").hidden = true;
+    validate();
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){ lang = b.dataset.lang; store("eval:lang", lang); applyLang(); });
+  });
+
+  /* ---------- clock & boot ---------- */
+  function tick(){ $("clock").textContent = fmtNow(); }
+  setInterval(tick, 1000);
+  applyLang();
+  loadConfig();
+})();
+</script>
+</body>
+</html>
