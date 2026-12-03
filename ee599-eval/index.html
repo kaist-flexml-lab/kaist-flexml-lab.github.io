@@ -86,6 +86,8 @@ button.primary:disabled{opacity:.45; cursor:not-allowed}
 button.ghost{font:inherit; font-size:.875rem; background:none; border:0; color:var(--accent); cursor:pointer; padding:0; text-decoration:underline}
 .err{color:var(--err); font-size:.875rem; margin:10px 0 0}
 .overwrite{font-size:.875rem; color:var(--muted); margin:12px 0 0}
+.pledge{display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; cursor:pointer; font-size:.9375rem; line-height:1.65}
+.pledge input{width:20px; height:20px; margin:3px 0 0; accent-color:var(--accent); cursor:pointer}
 .done-panel{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:28px 22px}
 .done-panel h2{margin:0 0 6px; font-size:1.25rem; font-weight:600}
 .done-panel p{margin:0 0 18px; color:var(--muted)}
@@ -150,6 +152,12 @@ button.ghost{font:inherit; font-size:.875rem; background:none; border:0; color:v
         </div>
       </section>
 
+      <section class="block">
+        <h2><span class="step">5</span><span data-i18n="s5"></span></h2>
+        <p class="hint" data-i18n="s5hint"></p>
+        <label class="pledge"><input type="checkbox" id="pledge"><span data-i18n="pledge"></span></label>
+      </section>
+
       <div class="submitbar">
         <div class="clock"><span data-i18n="clock"></span><strong id="clock">-</strong></div>
         <button type="submit" class="primary" id="submitBtn"></button>
@@ -171,6 +179,7 @@ button.ghost{font:inherit; font-size:.875rem; background:none; border:0; color:v
 (function(){
   "use strict";
 
+  /* ==== 배포 후 Apps Script 웹 앱 URL을 여기에 붙여 넣으세요 ==== */
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-dimvLSHRP5VaRkG9JdVXuI3M-xbsCBOUBN7jjAQDwxoCDLpXwxNAT1rZWfvvGfCI/exec";
 
   var I18N = {
@@ -190,6 +199,9 @@ button.ghost{font:inherit; font-size:.875rem; background:none; border:0; color:v
       goodLab:"잘된 점", improveLab:"개선할 점",
       phGood:"예: 문제 설정과 동기가 분명했고, ablation으로 각 구성 요소의 기여를 잘 보여 주었습니다.",
       phImprove:"예: 베이스라인 비교가 한 가지 설정에서만 이뤄져, 결과가 일반화되는지 판단하기 어려웠습니다.",
+      s5:"서약", s5hint:"평가를 제출하려면 아래 내용에 동의해야 합니다.",
+      pledge:"본인은 이 발표 평가를 작성하면서 생성형 AI(ChatGPT, Claude, Gemini 등)를 사용하지 않았으며, 모든 점수와 총평은 본인이 직접 판단하고 작성했음을 서약합니다. AI를 활용한 사실이 확인될 경우, 그에 따른 어떠한 조치도 받아들이겠습니다.",
+      mPledge:"서약 동의",
       counter:"{n} / 최소 {min}자", clock:"제출 시각 (자동 기록)",
       submit:"평가 제출", update:"평가 수정", submitting:"제출하는 중",
       overwrite:"이 기기에서 {time}에 제출한 평가입니다. 다시 제출하면 이 내용으로 바뀝니다.",
@@ -229,6 +241,9 @@ button.ghost{font:inherit; font-size:.875rem; background:none; border:0; color:v
       goodLab:"What worked", improveLab:"What could be improved",
       phGood:"e.g. The problem and motivation were clear, and the ablation showed what each component contributes.",
       phImprove:"e.g. The baseline comparison covered only one setting, so it was hard to tell whether the results generalize.",
+      s5:"Pledge", s5hint:"You must agree to the statement below to submit your evaluation.",
+      pledge:"I pledge that I did not use generative AI (such as ChatGPT, Claude, or Gemini) to write this evaluation, and that all scores and comments reflect my own judgment and are written by me. If it is found that I used AI, I will accept any resulting action.",
+      mPledge:"agreement to the pledge",
       counter:"{n} / at least {min} characters", clock:"Submission time (recorded automatically)",
       submit:"Submit evaluation", update:"Update evaluation", submitting:"Submitting",
       overwrite:"You submitted this from this device on {time}. Submitting again replaces it.",
@@ -338,6 +353,7 @@ button.ghost{font:inherit; font-size:.875rem; background:none; border:0; color:v
   }
 
   ["good","improve"].forEach(function(id){ $(id).addEventListener("input", function(){ updateCounter(); validate(); }); });
+  $("pledge").addEventListener("change", validate);
   function updateCounter(){
     var m = minChars();
     [["good","counterGood"],["improve","counterImprove"]].forEach(function(p){
@@ -400,6 +416,7 @@ button.ghost{font:inherit; font-size:.875rem; background:none; border:0; color:v
     if (miss) p.push(t("mQ",{n:miss}));
     if ($("good").value.trim().length < need) p.push(t("mC",{min:need}));
     if ($("improve").value.trim().length < need) p.push(t("mI",{min:need}));
+    if (!$("pledge").checked) p.push(t("mPledge"));
     return p;
   }
   function validate(){
@@ -458,7 +475,7 @@ button.ghost{font:inherit; font-size:.875rem; background:none; border:0; color:v
     var payload = {
       dayLabel:cfg.dayLabel, name:$("name").value.trim(), studentId:$("sid").value.trim(),
       myTeam:myTeamNo(), code:$("code").value.trim(), teamNo:tm.no,
-      scores:Object.assign({}, scores), good:$("good").value.trim(), improve:$("improve").value.trim(), lang:lang
+      scores:Object.assign({}, scores), good:$("good").value.trim(), improve:$("improve").value.trim(), lang:lang, pledge:true
     };
     // text/plain body keeps this a simple CORS request (no preflight) for Apps Script.
     withTimeout(fetch(SCRIPT_URL, {method:"POST", body:JSON.stringify(payload)}), 20000)
@@ -496,7 +513,7 @@ button.ghost{font:inherit; font-size:.875rem; background:none; border:0; color:v
     $("nextBtn").hidden = !lastDone.left;
   }
   $("nextBtn").addEventListener("click", function(){
-    selectedTeam = null; scores = {}; $("good").value = ""; $("improve").value = ""; lastDone = null;
+    selectedTeam = null; scores = {}; $("good").value = ""; $("improve").value = ""; $("pledge").checked = false; lastDone = null;
     QUESTIONS.forEach(function(q){ paintMeter(q.key); });
     updateCounter(); setSubmitLabel();
     $("donePanel").hidden = true; $("form").hidden = false;
